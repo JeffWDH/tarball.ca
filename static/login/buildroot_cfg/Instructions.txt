@@ -1,0 +1,17 @@
+Last built using 2023.02.8 on Utilities
+
+Copy buildroot_config to .config in Buildroot folder.
+Copy kernel_config to Buildroot folder.
+
+Add to append line in fs/iso9660/isolinux.cfg:
+trace_clock=local tsc=unstable clocksource=pit
+
+make
+
+echo "  udhcpc_opts -t 5" >> output/target/etc/network/interfaces
+echo >> output/target/etc/profile
+echo "telnet telehack.com" >> output/target/etc/profile
+
+make
+
+Copy ISO from output/images/rootfs.iso9660

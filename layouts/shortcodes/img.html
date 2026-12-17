@@ -1,0 +1,8 @@
+{{ with .Get "align" }}<div style="text-align: {{.}};">{{ end }}
+<figure {{ with .Get "class" }}class="{{.}}"{{ end }}>
+    {{ with .Get "link"}}<a href="{{.}}">{{ end }}
+        <img src="{{ .Get "src" }}" alt="{{ .Get "caption" }}" {{ with .Get "width"}} width="{{.}}" {{ end }} />
+    {{ if .Get "link"}}</a>{{ end }}
+    {{ with .Get "caption" }}<figcaption>{{.}}</figcaption>{{ end }}
+</figure><p>
+{{ if .Get "align" }}</div>{{ end }}

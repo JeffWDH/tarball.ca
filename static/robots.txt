@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+User-agent: *
+Disallow: /files
+Disallow: /contact
+Disallow: /about
+Disallow: /login
+Sitemap: https://www.tarball.ca/sitemap.xml
+

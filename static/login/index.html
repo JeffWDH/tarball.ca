@@ -1,0 +1,57 @@
+<html>
+<head>
+<script src="v86/libv86.js"></script>
+<script>
+"use strict";
+window.onload = function() {
+  var emulator = new V86Starter({
+    wasm_path: "v86/v86.wasm",
+    memory_size: 32 * 1024 * 1024,
+    vga_memory_size: 2 * 1024 * 1024,
+    network_relay_url: "wss://relay.widgetry.org/",
+    screen_container: document.getElementById("screen_container"),
+    bios: {
+      url: "v86/bios/seabios.bin",
+    },
+    vga_bios: {
+      url: "v86/bios/vgabios.bin",
+    },
+    cdrom: {
+      url: "v86/tarball.iso",
+    },
+    autostart: true,
+  })
+};
+</script>
+</head>
+
+<body bgcolor="#000000">
+
+<!-- Serial console
+<textarea readonly rows=25 cols=60 id="terminal"> ...
+</textarea>
+-->
+
+<font color="#FFFFFF">
+<center>
+<pre>
+  _______         _           _ _                  
+ |__   __|       | |         | | |                 
+    | | __ _ _ __| |__   __ _| | |       ___  __ _ 
+    | |/ _` | '__| '_ \ / _` | | |      / __|/ _` |
+    | | (_| | |  | |_) | (_| | | |  _  | (__| (_| |
+    |_|\__,_|_|  |_.__/ \__,_|_|_| (_)  \___|\__,_|
+</pre>
+<P>
+<br>
+<!-- A minimal structure for the ScreenAdapter defined in browser/screen.js -->
+<div id="screen_container">
+    <div style="white-space: pre; font: 14px monospace; line-height: 14px"></div>
+    <canvas style="display: none"></canvas>
+</div>
+
+
+</center>
+</font>
+</body>
+</html>
